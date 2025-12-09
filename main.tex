@@ -1,0 +1,162 @@
+\documentclass{article}
+\usepackage{graphicx} 
+\usepackage{amsmath}
+\usepackage{amssymb} 
+
+\usepackage{hyperref}
+\usepackage{parskip} 
+
+\usepackage{endnotes}
+
+\usepackage[utf8]{inputenc} 
+\usepackage[ngerman]{babel} 
+\usepackage[T1]{fontenc}   
+
+
+
+\title{Abgabe 1 für Computergestützte Methoden}
+\author{Gruppe 5: Lena Jansen (4192980), Victoria Rippel (4332548), \\
+Marie Henkenjohann (4338246)}
+
+\date{08. Dezember 2025}
+
+\begin{document}
+\maketitle 
+\tableofcontents
+\newpage
+
+\newpage
+\section{Aufgabe 1}
+\subsection{Thema Datenverarbeitung}
+\begin{enumerate}
+
+\item \textbf{Untersuchen Sie den für Ihre Gruppe relevanten Teil der Daten, um sich mit seinem Aufbau vertraut zu machen, und beschreiben Sie Ihre Erkenntnisse:}\\ \newline
+Die Daten sind tabellarisch aufgebaut. Sie enthalten tägliche Aufzeichnungen über einen Fahrradverleih-Dienst für das Jahr 2023. In Excel wird die Tabelle wie folgt aufgelistet: \\ \newline
+A: Group: Zeigt unsere Gruppe an\\
+B: Station: Zeigt unsere Station: Congress St \& Clinton St  \\
+C: Date: Das Datum im Format TT/MM/JJJJ\\
+D: Day of Year: Zählt die Tage im Jahr von 1 (01.01.2023) bis 365 (31.12.2023) \\
+E: Day of Week: Zählt die Tage innerhalb einer Woche von 1 (Montag) bis 7 (Sonntag) \\
+F: Month of year: Zählt die Monate innerhalb eines Jahres von 1 (Januar) bis 12 (Dezember) \\
+G: Precipitation: der Niederschlag: je größer der Wert, desto höher der Niederschlag\\
+H: Windspeed: Die Windgeschwindigkeit des Tages \\
+I: Min Temperature: Zeigt die minimale Temperatur des Tages\\
+J: Average Temperature: Zeigt die durchschnittliche Temperatur des Tages\\
+K: Max Temperature: Zeigt die maximale Temperatur des Tages\\
+L: Count: Zeigt, wie viele Fahrräder an dem Tag ausgeliehen wurden\\
+
+\item \textbf{Importieren Sie den Datensatz in eine Tabellenkalkulation:}\\ \newline
+Um die Daten in Excel zu importieren wählt man in der Menüleiste unter ''Daten'' zunächst ''Daten abrufen'' und anschließend folgende Option ''aus Text (Legacy)'' aus. Danach wird die CSV-Datei aus dem Lernraum ausgewählt und importiert.\\
+Damit alle Informationen korrekt übernommen werden, ist eine Transformation notwendig. Im Textkonvertierungs-Assistenten wird im ersten Schritt die Option ''Mit Trennzeichen versehen'' gewählt.
+Im zweiten Schritt wird das Trennzeichen ''Komma'' aktiviert, bevor die Daten endgültig geladen werden.
+\newpage
+
+\item  \textbf{Berechnen Sie für den Ihrer Gruppe zugeordneten Datenteil die höchste mittlere Temperatur. Die Angabe soll in Grad Celsius erfolgen. Beschreiben Sie, wie Sie vorgegangen sind und halten Sie auch das Berechnungsergebnis fest.} \\ \newline
+Die Berechnung der höchsten mittleren Temperatur erfolgt wie folgt:
+Zunächst wird der Datensatz mithilfe eines Filters auf die relevante Station ''Congress St \& Clinton St'' eingeschränkt. Danach wird die Spalte ''average temperature'' in absteigender Reihenfolge sortiert.
+Dabei zeigt sich, dass die höchste Durchschnittstemperatur am 28.07.2023 mit 83°F gemessen wurde. Da der Wert in Grad Celsius benötigt wird, ist eine Umrechnung erforderlich. Die Formel hierfür lautet:
+$$^\circ\mathrm{C} = (^\circ\mathrm{F} - 32)\cdot \frac{5}{9}$$
+In Excel wird dies mit folgender Formel umgesetzt:
+$$= (J2-32)*5/9$$
+Diese Formel wird in Zeile 2 der Spalte M eingegeben und anschließend nach unten kopiert, um alle weiteren Werte automatisch umzurechnen.
+Auf diese Weise ergibt sich eine höchste mittlere Temperatur von 28,33 °C, die am 28.07.2023 aufgezeichnet wurde.\\
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{Temperatur.png} 
+    \caption{Maximale Durchschnittliche Temperatur}
+    \label{fig:datentabelle}
+\end{figure}
+
+
+Für den 29.10.2023 gibt es keine Angaben zur mittleren Temperatur. Dies ist
+jedoch für die Betrachtung der höchsten mittleren Temperatur nicht relevant, da die
+maximale Temperatur an diesem Tag bei 64°F lag. Der Wert ist kleiner als 83°F, also
+kann die mittlere Temperatur nicht höher sein.
+
+
+\end{enumerate}
+\newpage
+
+\subsection{Thema Datenhaltung}
+\begin{enumerate}
+\item \textbf{Machen Sie sich dem in der Vorlesung vorgestellten DBMS SQLite (https://www.sqlite.org/) vertraut, auch im Hinblick auf mögliche Datentypen bei der Definition von Tabellen.} \\ \newline
+SQL ist eine standardisierte Sprache zur Arbeit mit relationalen Datenbanken. Durch sie kann man Daten erstellen, aufrufen, ändern und löschen. SQL wurde für für eine ressourcenschonende und unkomplizierte Verwaltung der Datenbanken entwickelt. 
+
+
+\item \textbf{Entwerfen Sie im Abgabe-Dokument ein Datenbank-Schema im in der Vorlesung vorgestellten Format. Achten Sie dabei auf die 1. und 2. Normalform.} \\ \newline
+Beim Entwurf eines Datenbankschemas ist es entscheidend, sowohl die erste als auch die zweite Normalform zu beachten. Die erste Normalform zeigt die Trennung nicht-atomarer Attribute, während die zweite Normalform die Aufteilung in mehrere Tabellen sowie die Herstellung von Fremdschlüsselbeziehungen entsprechend den bestehenden Abhängigkeiten darstellt. \newline
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{1.Normalform.png} 
+    \caption{1. Normalform}
+    \label{fig:datentabelle}
+\end{figure}
+Die Tabelle ist in der 1. Normalform, da die Attribute klar definiert und atomar sind, also jeweils nur einen Wert enthalten. \newpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2.Normalform.png} 
+    \caption{2. Normalform}
+    \label{fig:datentabelle}
+\end{figure} 
+Zur Erfüllung der zweiten Normalform müssen sowohl die Bedingungen der ersten Normalform als auch die Forderung erfüllt sein, dass jedes Nichtschlüsselattribut ausschließlich vom Primärschlüssel abhängt. Wie im vorherigen Abschnitt erläutert, liegt die erste Normalform vor. Darüber hinaus ist auch das zweite Kriterium erfüllt, da alle Nichtschlüsselattribute – einschließlich der Fremdschlüssel – funktional vom jeweiligen Primärschlüssel abhängig sind. So hängt beispielsweise die ''Station'' von der ''StationsID'' ab.
+\newpage
+\item \textbf{Definieren Sie mit dem DDL-Teil von SQL die Tabellen. Halten Sie die SQL-Statements im Abgabe-Dokument fest.} \\
+Umsetzung des Schemas in SQLite: 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{SQL_Statements.png} 
+    \caption{SQL-Statements}
+    \label{fig:datentabelle}
+\end{figure} 
+
+\newpage
+
+\item \textbf{Bereiten Sie den Datensatz so vor (per Programm oder Tabellenkalkulation), dass die Datensätze in die passenden Tabellen $importiert$ werden können. Beschreiben Sie Ihr Vorgehen.}\\ \newline
+Wir haben zunächst unseren Datensatz in Excel als CSV.-Datei exportiert. Dazu wählt man das entsprechende Arbeitsblatt aus, das man als CSV-Datei haben möchte. Danach klickt man auf ”Datei“ und dann auf ”Speichern unter”. Dann wählt man einen Speicherort aus und wählt die CSV Option im Dropdown-Menu und speichert diese. Wir haben für die Abgabe SQLite Online verwendet. In dem Menu wählt man anschließend die Möglichkeit Import aus und lädt die gewünschte Datei hoch. Dabei überprüft man noch einmal die Trennzeichen. 
+
+
+\item \textbf{Formulieren Sie eine Abfrage, um aus den Ihrer Gruppe zugeordneten
+ Daten die höchste mittlere Temperatur herauszufinden und halten Sie
+ sowohl Abfrage als auch das Ergebnis (in Grad Celsius) fest.}\\ \newline
+Die SQL-Abfrage rechnet die Temperaturwerte von °Fahrenheit in °Celsius um und ermittelt den Wert der höchsten mittleren Temperatur für unsere Gruppe. 
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{max_av_temperature.png} 
+    \caption{Maximale Durchschnittliche Temperatur}
+    \label{fig:datentabelle}
+\end{figure} 
+
+\end{enumerate}
+
+\newpage
+\section{Aufgabe 2}
+\subsection{LaTeX Dokument korrigieren}
+ \textbf{Eine Dokumentation des Datensatzes wurde in LATEX erstellt. Korrigieren Sie den
+ folgenden LATEX-Code, sodass er fehlerfrei kompiliert und das PDF-Dokument in Abbildung 1
+ erzeugt. Geben Sie für jede Korrektur die Zeilennummer, Ihre Verbesserung und den Grund an.}
+\newline
+\begin{enumerate}
+    \item Zeile 10 muss zwischen Zeile 13 und 14 verschoben werden, damit das Inhaltsverzeichnis nach der Zusammenfassung steht. Andernfalls wäre Inhaltsverzeichnis und Zusammenfassung vertauscht.
+    \item In Zeile 12 muss bikeshare in kursiv gedruckt werden. Dafür muss nach dem Schrägstrich das textbf durch ein textit getauscht werden.
+    \item Damit die Tabelle richtig angezeigt wird, muss in Zeile 24 jeweils ein | nach dem ersten und zweiten c hinzugefügt werden. Dadurch entstehen die vertikalen Trennlinien in der Tabelle. 
+    \item In Zeile 35 fehlt die Fußnote. Diese wird durch den Befehl\\ \verb|Fahrradstation\footnote{Die  Stationsnamen sind im Datensatz abgekürzt.}| eingefügt.
+    \item In Zeile 39 fehlt nach dem Wort average ein \verb|"\"| damit der Ausdruck average\_temperature korrekt mit Unterstrich angezeigt wird.
+    \item Damit das Dokument angezeigt wird, muss dieses in Zeile 50 geschlossen werden. Das funktioniert durch folgenden Befehl: \verb|\end{document}|.
+\end{enumerate}
+Das korrigierte Dokument ist als File mit ''aufg2.tex'' gespeichert.\\
+Github Link: https://github.com/lenajansen77/Comet\_Abgabe\_Gruppe5.git
+
+\subsection{GitHub}
+Wir haben zuerst einen Ordner ''Comet'' auf dem Desktop erstellt. Dort haben wir durch einen Rechtsklick Git Bash geöffnet und haben dort mit dem Link aus der Aufgabenstellung und dem Befehl ''git clone'' die Datei geklont sowie mit den Befehlen ''cd einfach\_latex'' und ''nano main.tex'' geöffnet. Hier haben wir eine Änderung vorgenommen und anschließend mit strg + x gespeichert. Abschließend haben wir mit ''git add *'' und ''git commit -m ''Gruppe 5'' '' die Änderung hinzugefügt und commitet.\\
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{Git.png} 
+    \caption{Ausgabe Git}
+    \label{fig:datentabelle}
+\end{figure} 
+
+
+\end{document}
